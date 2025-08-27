@@ -1,0 +1,128 @@
+<mvc:View
+    xmlns:semantic="sap.m.semantic"
+    controllerName="com.mandeepology.zordersummary.controller.FirstView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <customHeader>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Title
+                    text="Order Summary Master Detail Application"
+                    textAlign="Center"
+                />
+                <ToolbarSpacer />
+            </OverflowToolbar>
+        </customHeader>
+
+        <content>
+            <SplitContainer id="idSplitContainer">
+                <masterPages>
+                    <Page
+                        title="Orders"
+                        titleAlignment="Center"
+                    >
+                        <List
+                            items="{/Orders}"
+                            itemPress="onListItemPress"
+                        >
+                            <items>
+                                <StandardListItem
+                                    title="{OrderID}"
+                                    type="Navigation"
+                                />
+                            </items>
+                        </List>
+                    </Page>
+                </masterPages>
+                <detailPages>
+                    <Page
+                        id="idOrdersPage"
+                        title="Order Details"
+                        titleAlignment="Center"
+                    >
+                        <Table
+                            id="idOrdersTable"
+                            items="{/Order_Details}"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="Order ID" />
+                                </Column>
+                                <Column>
+                                    <Text text="Product ID" />
+                                </Column>
+                                <Column>
+                                    <Text text="Unit Price" />
+                                </Column>
+                                <Column>
+                                    <Text text="Quantity" />
+                                </Column>
+                                <Column>
+                                    <Text text="Discount" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem
+                                    type="Navigation"
+                                    press="onTableRecordPress"
+                                >
+                                    <cells>
+                                        <Text text="{OrderID}" />
+                                        <Text text="{ProductID}" />
+                                        <Text text="{UnitPrice}" />
+                                        <Text text="{Quantity}" />
+                                        <Text text="{Discount}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </Page>
+
+                    <Page
+                        id="idProductDetailPage"
+                        title="Product Details"
+                        titleAlignment="Center"
+                        showNavButton="true"
+                        navButtonPress="onNavPress"
+                    >
+                        <f:SimpleForm
+                            id="idForm"
+                            editable="false"
+                            labelSpanXL="3"
+                            labelSpanL="3"
+                            labelSpanM="3"
+                            labelSpanS="12"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1"
+                            emptySpanXL="4"
+                            emptySpanL="4"
+                            emptySpanM="4"
+                            emptySpanS="4"
+                            layout="ResponsiveGridLayout"
+                        >
+                            <f:content>
+                                <Label text="Product Name" />
+                                <Text text="{/ProductName}" />
+                                <Label text="Supplier ID" />
+                                <Text text="{/SupplierID}" />
+                                <Label text="Quantity Per Unit" />
+                                <Text text="{/QuantityPerUnit}" />
+                                <Label text="Unit Price" />
+                                <Text text="{/UnitPrice}" />
+                                <Label text="Units On Order" />
+                                <Text text="{/UnitsOnOrder}" />
+                            </f:content>
+                        </f:SimpleForm>
+                    </Page>
+                </detailPages>
+            </SplitContainer>
+        </content>
+    </Page>
+</mvc:View>
